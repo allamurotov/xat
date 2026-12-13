@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bu xat faqat senga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&family=Kalam:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="viewport">
+    <div class="phone-frame" id="phoneFrame">
+      <!-- Silk navy animated backdrop -->
+      <div class="silk-bg" aria-hidden="true">
+        <div class="silk-streak streak-1"></div>
+        <div class="silk-streak streak-2"></div>
+        <div class="silk-streak streak-3"></div>
+        <div class="silk-vignette"></div>
+      </div>
+
+      <!-- Ambient floating bokeh / starfield -->
+      <canvas id="bgCanvas" class="layer-canvas" aria-hidden="true"></canvas>
+
+      <!-- Main particle animation canvas (dissolve, heart, portrait) -->
+      <canvas id="particleCanvas" class="layer-canvas particle-canvas" aria-hidden="true"></canvas>
+
+      <!-- Stage 1 & 2: Envelope + Letter Card -->
+      <section class="envelope-stage" id="envelopeStage">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <!-- Back of envelope + starry constellation inner liner -->
+          <div class="envelope-back">
+            <div class="envelope-liner">
+              <svg class="constellation-svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="linerGlow" cx="50%" cy="40%" r="70%">
+                    <stop offset="0%" stop-color="#142954" />
+                    <stop offset="100%" stop-color="#071127" />
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="240" fill="url(#linerGlow)" />
+                <g stroke="rgba(218, 195, 145, 0.28)" stroke-width="0.6" fill="none">
+                  <polyline points="42,58 88,36 128,62 172,44 218,74 265,40 315,65 362,38" />
+                  <polyline points="68,140 112,110 156,145 202,115 248,148 296,118 345,142" />
+                  <polyline points="88,36 112,110 172,44" />
+                  <polyline points="218,74 202,115 265,40" />
+                  <polyline points="296,118 315,65 345,142" />
+                </g>
+                <g id="linerStars" fill="#f0d9a8"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Letter card sliding out from envelope -->
+          <article class="letter-card" id="letterCard" aria-live="polite">
+            <div class="letter-inner-border">
+              <div class="letter-content" id="letterContent">
+                <h2 class="letter-greeting" id="letterGreeting"></h2>
+                <div class="letter-body" id="letterBody"></div>
+                <div class="letter-signature" id="letterSignature"></div>
+                <div class="letter-action-wrap" id="letterActionWrap">
+                  <button type="button" class="continue-btn" id="continueBtn">
+                    Davomi &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Envelope front body (left, right, bottom flaps) -->
+          <div class="envelope-front" id="envelopeFront">
+            <div class="flap flap-left"></div>
+            <div class="flap flap-right"></div>
+            <div class="flap flap-bottom">
+              <span class="envelope-recipient" id="envelopeRecipient">Ozodaga</span>
+            </div>
+          </div>
+
+          <!-- Top flap (flips open in 3D) -->
+          <div class="flap-top-wrap" id="flapTopWrap">
+            <div class="flap-top-front">
+              <div class="flap-top-lining">
+                <svg class="constellation-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="400" height="200" fill="#091530" />
+                  <g stroke="rgba(218, 195, 145, 0.35)" stroke-width="0.7" fill="none">
+                    <polyline points="55,155 110,118 165,142 200,72 248,132 308,108 352,150" />
+                    <polyline points="110,118 155,74 200,72 252,78 308,108" />
+                  </g>
+                  <g id="flapStars" fill="#f3ddb0"></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crimson Wax Seal with "M" monogram (split into 2 halves for crack animation) -->
+          <div class="wax-seal-wrap" id="waxSealWrap" aria-hidden="true">
+            <svg class="wax-seal-half wax-seal-left" viewBox="0 0 120 120">
+              <defs>
+                <radialGradient id="waxGradL" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#a81d2b" />
+                  <stop offset="45%" stop-color="#7c101b" />
+                  <stop offset="85%" stop-color="#530710" />
+                  <stop offset="100%" stop-color="#3a040a" />
+                </radialGradient>
+                <clipPath id="crackLeft">
+                  <path d="M0,0 L61,0 L56,30 L64,48 L54,68 L63,86 L58,120 L0,120 Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#crackLeft)">
+                <path
+                  d="M60,8 C72,7 82,13 91,17 C101,22 108,32 110,43 C113,55 112,67 107,78 C102,89 96,99 85,105 C74,111 62,113 50,111 C38,109 27,104 19,95 C11,86 7,73 8,61 C9,48 12,35 20,25 C28,15 44,9 60,8 Z"
+                  fill="url(#waxGradL)"
+                />
+                <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(45, 3, 8, 0.55)" stroke-width="2.5" />
+                <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(220, 120, 130, 0.16)" stroke-width="1" />
+                <ellipse cx="45" cy="40" rx="16" ry="9" transform="rotate(-25 45 40)" fill="rgba(255,210,210,0.14)" />
+                <text x="60" y="74" text-anchor="middle" class="wax-monogram" id="waxMonogramL">O</text>
+              </g>
+            </svg>
+
+            <svg class="wax-seal-half wax-seal-right" viewBox="0 0 120 120">
+              <defs>
+                <radialGradient id="waxGradR" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#a81d2b" />
+                  <stop offset="45%" stop-color="#7c101b" />
+                  <stop offset="85%" stop-color="#530710" />
+                  <stop offset="100%" stop-color="#3a040a" />
+                </radialGradient>
+                <clipPath id="crackRight">
+                  <path d="M61,0 L120,0 L120,120 L58,120 L63,86 L54,68 L64,48 L56,30 Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#crackRight)">
+                <path
+                  d="M60,8 C72,7 82,13 91,17 C101,22 108,32 110,43 C113,55 112,67 107,78 C102,89 96,99 85,105 C74,111 62,113 50,111 C38,109 27,104 19,95 C11,86 7,73 8,61 C9,48 12,35 20,25 C28,15 44,9 60,8 Z"
+                  fill="url(#waxGradR)"
+                />
+                <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(45, 3, 8, 0.55)" stroke-width="2.5" />
+                <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(220, 120, 130, 0.16)" stroke-width="1" />
+                <text x="60" y="74" text-anchor="middle" class="wax-monogram" id="waxMonogramR">O</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 1 Bottom: Password Lock UI -->
+      <section class="lock-stage" id="lockStage">
+        <div class="lock-header">
+          <h1 class="lock-title">Bu xat faqat senga</h1>
+          <p class="lock-subtitle">Biz tanishgan kunni yoz</p>
+        </div>
+
+        <div class="date-display" id="dateDisplay" aria-label="Parol sana">
+          <div class="date-group">
+            <div class="digits-row">
+              <span class="digit-slot active" data-index="0"></span>
+              <span class="digit-slot" data-index="1"></span>
+            </div>
+            <span class="date-label">KUN</span>
+          </div>
+          <span class="date-dot">&middot;</span>
+          <div class="date-group">
+            <div class="digits-row">
+              <span class="digit-slot" data-index="2"></span>
+              <span class="digit-slot" data-index="3"></span>
+            </div>
+            <span class="date-label">OY</span>
+          </div>
+          <span class="date-dot">&middot;</span>
+          <div class="date-group">
+            <div class="digits-row">
+              <span class="digit-slot" data-index="4"></span>
+              <span class="digit-slot" data-index="5"></span>
+              <span class="digit-slot" data-index="6"></span>
+              <span class="digit-slot" data-index="7"></span>
+            </div>
+            <span class="date-label">YIL</span>
+          </div>
+        </div>
+
+        <p class="error-hint" id="errorHint" aria-live="polite"></p>
+
+        <div class="keypad" id="keypad" role="group" aria-label="Raqamli klaviatura">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <span class="key-spacer" aria-hidden="true"></span>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-backspace" data-key="backspace" aria-label="O'chirish">
+            <svg viewBox="0 0 28 20" width="24" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.5 2H24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9.5a2 2 0 0 1-1.5-.68L2 10l6-7.32A2 2 0 0 1 9.5 2Z" />
+              <line x1="14" y1="7" x2="20" y2="13" />
+              <line x1="20" y1="7" x2="14" y2="13" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Stage 5: Real Photo Portrait with Feathered Edges -->
+      <div class="portrait-stage" id="portraitStage" aria-hidden="true">
+        <div class="portrait-photo-wrap" id="portraitPhotoWrap">
+          <img
+            src="assets/photo.jpg"
+            alt="Ozoda"
+            class="portrait-photo"
+            id="portraitPhoto"
+          />
+          <div class="portrait-edge-fade"></div>
+        </div>
+      </div>
+
+      <!-- Stage 4 Caption: Starry Heart -->
+      <div class="caption-overlay heart-caption" id="heartCaption">
+        <p class="caption-italic">Har bir yulduz &mdash; bitta xotira</p>
+      </div>
+
+      <!-- Stage 5 Caption: Final Portrait -->
+      <div class="caption-overlay portrait-caption" id="portraitCaption">
+        <h2 class="portrait-name" id="portraitName">Ozoda</h2>
+        <p class="caption-italic">Dunyodagi eng chiroyli tabassum</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
