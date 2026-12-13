@@ -781,27 +781,27 @@ body {
 
 .portrait-photo-wrap {
   position: relative;
-  width: 86%;
-  height: 92%;
+  width: 92%;
+  height: 94%;
   display: flex;
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
   will-change: transform;
   -webkit-mask-image: radial-gradient(
-    ellipse 48% 46% at 50% 47%,
-    rgba(0, 0, 0, 1) 42%,
-    rgba(0, 0, 0, 0.88) 58%,
-    rgba(0, 0, 0, 0.42) 76%,
-    rgba(0, 0, 0, 0.1) 90%,
+    ellipse 56% 52% at 54% 42%,
+    rgba(0, 0, 0, 1) 52%,
+    rgba(0, 0, 0, 0.9) 66%,
+    rgba(0, 0, 0, 0.45) 82%,
+    rgba(0, 0, 0, 0.1) 93%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: radial-gradient(
-    ellipse 48% 46% at 50% 47%,
-    rgba(0, 0, 0, 1) 42%,
-    rgba(0, 0, 0, 0.88) 58%,
-    rgba(0, 0, 0, 0.42) 76%,
-    rgba(0, 0, 0, 0.1) 90%,
+    ellipse 56% 52% at 54% 42%,
+    rgba(0, 0, 0, 1) 52%,
+    rgba(0, 0, 0, 0.9) 66%,
+    rgba(0, 0, 0, 0.45) 82%,
+    rgba(0, 0, 0, 0.1) 93%,
     rgba(0, 0, 0, 0) 100%
   );
 }
@@ -810,9 +810,10 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 55% 18%;
+  object-position: 55% 15%;
+  transform: scale(1.08) translateX(-4%);
   display: block;
-  filter: contrast(1.03) saturate(0.96);
+  filter: contrast(1.03) brightness(1.03) saturate(0.98);
 }
 
 .portrait-edge-fade {
@@ -820,10 +821,10 @@ body {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 52% 50% at 50% 47%,
-    transparent 48%,
-    rgba(6, 12, 30, 0.38) 74%,
-    rgba(4, 9, 22, 0.92) 98%
+    ellipse 56% 52% at 54% 42%,
+    transparent 58%,
+    rgba(5, 11, 28, 0.35) 78%,
+    rgba(4, 9, 22, 0.92) 99%
   );
 }
 
