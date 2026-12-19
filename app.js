@@ -15,7 +15,44 @@ const CONFIG = {
   signature: "Sening soygiling Serdardan 😉",
   wrongHint: "Yo'q, yaxshilab o'yla 😉",
   portraitName: "Ozoda",
-  photoPath: "assets/photo.jpg",
+  photoIntervalMs: 3000,
+  photos: [
+    {
+      src: "assets/photo-1.jpg",
+      position: "50% 35%",
+      caption: "Sochingdagi gul kabi nafis va go'zalsan 🌸",
+    },
+    {
+      src: "assets/photo.jpg",
+      position: "55% 15%",
+      caption: "Dunyodagi eng chiroyli tabassum",
+    },
+    {
+      src: "assets/photo-2.jpg",
+      position: "50% 32%",
+      caption: "Ko'zlaringdagi mehr — mening eng katta baxtim ✨",
+    },
+    {
+      src: "assets/photo-3.jpg",
+      position: "50% 42%",
+      caption: "Shu tabassuming uchun hamma narsaga tayyorman 🤍",
+    },
+    {
+      src: "assets/photo-4.jpg",
+      position: "50% 30%",
+      caption: "Har bir qarashing yuragimga ilhom beradi 💫",
+    },
+    {
+      src: "assets/photo-5.jpg",
+      position: "50% 45%",
+      caption: "Ikki yurak, bitta taqdir — doim yonma-yon ❤️",
+    },
+    {
+      src: "assets/photo-6.jpg",
+      position: "50% 45%",
+      caption: "Giynalib dushen suratimiz",
+    },
+  ],
 };
 
 /* ==========================================================================
@@ -48,9 +85,20 @@ const continueBtn = document.getElementById("continueBtn");
 const heartCaption = document.getElementById("heartCaption");
 const portraitStage = document.getElementById("portraitStage");
 const portraitPhotoWrap = document.getElementById("portraitPhotoWrap");
-const portraitPhoto = document.getElementById("portraitPhoto");
+const portraitPhotoEls = [
+  document.getElementById("portraitPhoto0"),
+  document.getElementById("portraitPhoto1"),
+  document.getElementById("portraitPhoto2"),
+  document.getElementById("portraitPhoto3"),
+  document.getElementById("portraitPhoto4"),
+  document.getElementById("portraitPhoto5"),
+  document.getElementById("portraitPhoto6"),
+];
+const portraitTransitionGlow = document.getElementById("portraitTransitionGlow");
 const portraitCaption = document.getElementById("portraitCaption");
 const portraitNameEl = document.getElementById("portraitName");
+const portraitSubtitle = document.getElementById("portraitSubtitle");
+const portraitDots = Array.from(document.querySelectorAll(".portrait-dot"));
 
 /* Apply Config Values */
 envelopeRecipient.textContent = CONFIG.recipientEnvelope;
@@ -421,21 +469,132 @@ let modeStartTime = 0;
 
 const particles = [];
 const floatingHearts = [];
+const transitionSparks = [];
 let portraitLoaded = false;
+let currentPhotoIndex = 0;
+let photoCycleTimer = null;
 
-/* Preload girl's photo so transition triggers cleanly */
-function preloadPortraitPhoto() {
-  const img = new Image();
-  img.onload = () => {
-    portraitPhoto.src = CONFIG.photoPath;
-    portraitLoaded = true;
-  };
-  img.onerror = () => {
-    portraitLoaded = false;
-  };
-  img.src = CONFIG.photoPath;
+/* Preload and decode all portrait photos so transitions are instant & flicker-free */
+function preloadPortraitPhotos() {
+  portraitPhotoEls.forEach((el, idx) => {
+    const item = CONFIG.photos[idx];
+    if (!el || !item) return;
+
+    const markReady = () => {
+      if (idx === 0) portraitLoaded = true;
+      if (typeof el.decode === "function") {
+        el.decode().catch(() => {});
+      }
+    };
+
+    if (el.complete && el.naturalWidth > 0) {
+      markReady();
+    } else {
+      el.addEventListener("load", markReady, { once: true });
+    }
+  });
 }
-preloadPortraitPhoto();
+preloadPortraitPhotos();
+
+function spawnTransitionSparks() {
+  const cx = cw * 0.5;
+  const cy = ch * 0.41;
+  const rx = cw * 0.32;
+  const ry = ch * 0.25;
+
+  for (let i = 0; i < 42; i++) {
+    const angle = (i / 42) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+    const startDist = 0.72 + Math.random() * 0.35;
+    const speed = 0.9 + Math.random() * 1.9;
+    transitionSparks.push({
+      x: cx + Math.cos(angle) * rx * startDist,
+      y: cy + Math.sin(angle) * ry * startDist,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 0.35,
+      size: 1.5 + Math.random() * 2.4,
+      alpha: 0.95,
+      kind: Math.random() > 0.45 ? "warm" : "pink",
+    });
+  }
+}
+
+function triggerPhotoTransitionEffect() {
+  portraitTransitionGlow.classList.remove("flash");
+  void portraitTransitionGlow.offsetWidth;
+  portraitTransitionGlow.classList.add("flash");
+  spawnTransitionSparks();
+}
+
+function showPortraitAt(nextIndex) {
+  const target = CONFIG.photos[nextIndex];
+  const incomingEl = portraitPhotoEls[nextIndex];
+  if (!target || !incomingEl || nextIndex === currentPhotoIndex) return;
+
+  const prevIndex = currentPhotoIndex;
+  const outgoingEl = portraitPhotoEls[prevIndex];
+
+  portraitPhotoEls.forEach((el, idx) => {
+    if (!el || idx === prevIndex || idx === nextIndex) return;
+    if (el._exitTimer) {
+      clearTimeout(el._exitTimer);
+      el._exitTimer = null;
+    }
+    el.classList.remove("is-active", "is-exiting");
+  });
+
+  if (incomingEl._exitTimer) {
+    clearTimeout(incomingEl._exitTimer);
+    incomingEl._exitTimer = null;
+  }
+  incomingEl.style.transition = "none";
+  incomingEl.classList.remove("is-exiting", "is-active");
+  void incomingEl.offsetWidth;
+  incomingEl.style.transition = "";
+  void incomingEl.offsetWidth;
+
+  if (outgoingEl) {
+    if (outgoingEl._exitTimer) clearTimeout(outgoingEl._exitTimer);
+    outgoingEl.classList.remove("is-active");
+    outgoingEl.classList.add("is-exiting");
+    outgoingEl._exitTimer = setTimeout(() => {
+      if (!outgoingEl.classList.contains("is-active")) {
+        outgoingEl.classList.remove("is-exiting");
+      }
+      outgoingEl._exitTimer = null;
+    }, 950);
+  }
+
+  incomingEl.classList.add("is-active");
+  currentPhotoIndex = nextIndex;
+
+  triggerPhotoTransitionEffect();
+
+  portraitSubtitle.classList.add("switching");
+  setTimeout(() => {
+    portraitSubtitle.textContent = target.caption;
+    portraitSubtitle.classList.remove("switching");
+  }, 260);
+
+  portraitDots.forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === currentPhotoIndex);
+  });
+}
+
+function startPhotoSlideshow() {
+  if (photoCycleTimer) clearInterval(photoCycleTimer);
+  if (CONFIG.photos.length <= 1) return;
+  photoCycleTimer = setInterval(() => {
+    const nextIdx = (currentPhotoIndex + 1) % CONFIG.photos.length;
+    showPortraitAt(nextIdx);
+  }, CONFIG.photoIntervalMs);
+}
+
+portraitStage.addEventListener("click", () => {
+  if (currentStage !== "PORTRAIT_PARTICLES" || CONFIG.photos.length <= 1) return;
+  const nextIdx = (currentPhotoIndex + 1) % CONFIG.photos.length;
+  showPortraitAt(nextIdx);
+  startPhotoSlideshow();
+});
 
 function captureLetterParticles() {
   const cardRect = letterCard.getBoundingClientRect();
@@ -692,8 +851,25 @@ continueBtn.addEventListener("click", () => {
       particleMode = "PORTRAIT";
       currentStage = "PORTRAIT_PARTICLES";
       modeStartTime = performance.now();
+
+      currentPhotoIndex = 0;
+      const first = CONFIG.photos[0];
+      portraitPhotoEls.forEach((el, idx) => {
+        if (!el) return;
+        if (el._exitTimer) {
+          clearTimeout(el._exitTimer);
+          el._exitTimer = null;
+        }
+        el.classList.toggle("is-active", idx === 0);
+        el.classList.remove("is-exiting");
+      });
+      portraitSubtitle.textContent = first.caption;
+      portraitDots.forEach((dot, idx) => dot.classList.toggle("active", idx === 0));
+
       portraitStage.classList.add("visible");
       portraitCaption.classList.add("visible");
+      triggerPhotoTransitionEffect();
+      startPhotoSlideshow();
     }, 950);
   }, 6400);
 });
@@ -753,6 +929,24 @@ function renderParticles(nowMs, timeSec) {
     pCtx.arc(cx, cy, 110, 0, Math.PI * 2);
     pCtx.fill();
   }
+
+  // Draw transition sparks when switching photos
+  for (let i = transitionSparks.length - 1; i >= 0; i--) {
+    const sp = transitionSparks[i];
+    sp.x += sp.vx;
+    sp.y += sp.vy;
+    sp.vx *= 0.96;
+    sp.vy *= 0.96;
+    sp.alpha -= 0.018;
+    if (sp.alpha <= 0.02) {
+      transitionSparks.splice(i, 1);
+      continue;
+    }
+    pCtx.globalAlpha = sp.alpha;
+    const r = sp.size * 2.4;
+    pCtx.drawImage(getSprite(sp.kind), sp.x - r, sp.y - r, r * 2, r * 2);
+  }
+  pCtx.globalAlpha = 1;
 
   // 3D motion parameters for Heart and Portrait
   const rotY =

@@ -209,16 +209,18 @@
         </div>
       </section>
 
-      <!-- Stage 5: Real Photo Portrait with Feathered Edges -->
+      <!-- Stage 5: Real Photo Portrait with Feathered Edges & Effectful Transitions -->
       <div class="portrait-stage" id="portraitStage" aria-hidden="true">
         <div class="portrait-photo-wrap" id="portraitPhotoWrap">
-          <img
-            src="assets/photo.jpg"
-            alt="Ozoda"
-            class="portrait-photo"
-            id="portraitPhoto"
-          />
+          <img src="assets/photo-1.jpg" alt="Ozoda" class="portrait-photo is-active" id="portraitPhoto0" style="object-position: 50% 35%" />
+          <img src="assets/photo.jpg" alt="Ozoda" class="portrait-photo" id="portraitPhoto1" style="object-position: 55% 15%" />
+          <img src="assets/photo-2.jpg" alt="Ozoda" class="portrait-photo" id="portraitPhoto2" style="object-position: 50% 32%" />
+          <img src="assets/photo-3.jpg" alt="Ozoda" class="portrait-photo" id="portraitPhoto3" style="object-position: 50% 42%" />
+          <img src="assets/photo-4.jpg" alt="Ozoda" class="portrait-photo" id="portraitPhoto4" style="object-position: 50% 30%" />
+          <img src="assets/photo-5.jpg" alt="Ozoda" class="portrait-photo" id="portraitPhoto5" style="object-position: 50% 45%" />
+          <img src="assets/photo-6.jpg" alt="Ozoda" class="portrait-photo" id="portraitPhoto6" style="object-position: 50% 45%" />
           <div class="portrait-edge-fade"></div>
+          <div class="portrait-transition-glow" id="portraitTransitionGlow"></div>
         </div>
       </div>
 
@@ -230,7 +232,16 @@
       <!-- Stage 5 Caption: Final Portrait -->
       <div class="caption-overlay portrait-caption" id="portraitCaption">
         <h2 class="portrait-name" id="portraitName">Ozoda</h2>
-        <p class="caption-italic">Dunyodagi eng chiroyli tabassum</p>
+        <p class="caption-italic portrait-subtitle" id="portraitSubtitle">Sochingdagi gul kabi nafis va go'zalsan 🌸</p>
+        <div class="portrait-dots" id="portraitDots" aria-hidden="true">
+          <span class="portrait-dot active"></span>
+          <span class="portrait-dot"></span>
+          <span class="portrait-dot"></span>
+          <span class="portrait-dot"></span>
+          <span class="portrait-dot"></span>
+          <span class="portrait-dot"></span>
+          <span class="portrait-dot"></span>
+        </div>
       </div>
     </div>
   </main>
