@@ -13,40 +13,40 @@ const CONFIG = {
     "Yene bir merte gechr, erkamm. Sen bilen oten bir minutimi hich zada almashmayan sen men uchun asmanlara sig'mas derejede gadirlising. Seni chin yurekden soyyen ❤️",
   ],
   signature: "Sening soygiling Serdardan 😉",
-  wrongHint: "Yo'q, yaxshilab o'yla 😉",
+  wrongHint: "Yadingdan chiqardingmiii 😡",
   portraitName: "Ozoda",
   photoIntervalMs: 5000,
   photos: [
     {
       src: "assets/photo-1.jpg",
       position: "50% 35%",
-      caption: "Sochingdagi gul kabi nafis va go'zalsan 🌸",
+      caption: "Sachingdaki gul yani nafis va go'zalsing 🌸",
     },
     {
       src: "assets/photo.jpg",
       position: "55% 15%",
-      caption: "Dunyodagi eng chiroyli tabassum",
+      caption: "Dunyodagi ing ovadan tabassum",
     },
     {
       src: "assets/photo-2.jpg",
       position: "50% 32%",
-      caption: "Ko'zlaringdagi mehr — mening eng katta baxtim ✨",
+      caption: "Gozlaringdaki mehr  mening ing uli baxtim ✨",
     },
     {
       src: "assets/photo-3.jpg",
       position: "50% 42%",
-      caption: "Shu tabassuming uchun hamma narsaga tayyorman 🤍",
+      caption: "Shu gulishing uchun hemme zada tayyarmen 🤍",
     },
     {
       src: "assets/photo-4.jpg",
       position: "50% 30%",
-      caption: "Har bir qarashing yuragimga ilhom beradi 💫",
+      caption: "Her bir qarashing yuregime ilham berye 💫",
     },
     {
       src: "assets/photo-5.jpg",
       position: "50% 50%",
       fullFrame: true,
-      caption: "Ikki yurak, bitta taqdir — doim yonma-yon ❤️",
+      caption: "Ikki yurek, bir taqdir midami yonma yon ❤️",
     },
     {
       src: "assets/photo-6.jpg",
