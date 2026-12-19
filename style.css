@@ -834,6 +834,11 @@ body {
   );
 }
 
+.portrait-photo-wrap.full-frame {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .portrait-photo {
   position: absolute;
   inset: 0;
@@ -870,17 +875,30 @@ body {
   z-index: 1;
 }
 
+.portrait-photo.full-frame {
+  object-fit: contain;
+}
+
+.portrait-photo.full-frame.is-active {
+  transform: scale(1) rotateZ(0deg);
+}
+
 .portrait-edge-fade {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
+  transition: opacity 0.6s ease;
   background: radial-gradient(
     ellipse 56% 52% at 54% 42%,
     transparent 58%,
     rgba(5, 11, 28, 0.35) 78%,
     rgba(4, 9, 22, 0.92) 99%
   );
+}
+
+.portrait-photo-wrap.full-frame .portrait-edge-fade {
+  opacity: 0;
 }
 
 .portrait-transition-glow {

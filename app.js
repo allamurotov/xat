@@ -15,7 +15,7 @@ const CONFIG = {
   signature: "Sening soygiling Serdardan 😉",
   wrongHint: "Yo'q, yaxshilab o'yla 😉",
   portraitName: "Ozoda",
-  photoIntervalMs: 3000,
+  photoIntervalMs: 5000,
   photos: [
     {
       src: "assets/photo-1.jpg",
@@ -44,13 +44,14 @@ const CONFIG = {
     },
     {
       src: "assets/photo-5.jpg",
-      position: "50% 45%",
+      position: "50% 50%",
+      fullFrame: true,
       caption: "Ikki yurak, bitta taqdir — doim yonma-yon ❤️",
     },
     {
       src: "assets/photo-6.jpg",
       position: "50% 45%",
-      caption: "Giynalib dushen suratimiz",
+      caption: "Giynalib dushen suratimiz 😅",
     },
   ],
 };
@@ -566,6 +567,7 @@ function showPortraitAt(nextIndex) {
 
   incomingEl.classList.add("is-active");
   currentPhotoIndex = nextIndex;
+  portraitPhotoWrap.classList.toggle("full-frame", Boolean(target.fullFrame));
 
   triggerPhotoTransitionEffect();
 
@@ -864,6 +866,7 @@ continueBtn.addEventListener("click", () => {
         el.classList.remove("is-exiting");
       });
       portraitSubtitle.textContent = first.caption;
+      portraitPhotoWrap.classList.toggle("full-frame", Boolean(first.fullFrame));
       portraitDots.forEach((dot, idx) => dot.classList.toggle("active", idx === 0));
 
       portraitStage.classList.add("visible");
