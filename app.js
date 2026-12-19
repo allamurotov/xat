@@ -50,7 +50,8 @@ const CONFIG = {
     },
     {
       src: "assets/photo-6.jpg",
-      position: "50% 45%",
+      position: "50% 50%",
+      fullFrame: true,
       caption: "Giynalib dushen suratimiz 😅",
     },
   ],
