@@ -172,8 +172,8 @@ body {
 
 .envelope-wrapper {
   position: absolute;
-  top: 4%;
-  width: 84%;
+  top: calc(var(--frame-h, 800px) * 0.03);
+  width: min(82%, calc(var(--frame-h, 800px) * 0.43));
   aspect-ratio: 1.56 / 1;
   perspective: 1200px;
   transform-origin: center center;
@@ -185,13 +185,15 @@ body {
 }
 
 .phone-frame.phase-center .envelope-wrapper,
-.phone-frame.phase-open .envelope-wrapper,
-.phone-frame.phase-letter .envelope-wrapper {
+.phone-frame.phase-open .envelope-wrapper {
   top: 37%;
   transform: scale(0.95);
 }
 
 .phone-frame.phase-letter .envelope-wrapper {
+  top: calc(var(--frame-h, 800px) * 0.37);
+  transform: none;
+  perspective: none;
   filter: none;
 }
 
@@ -283,7 +285,7 @@ body {
 
 .envelope-recipient {
   font-family: "Great Vibes", cursive;
-  font-size: clamp(1.9rem, 7vw, 2.45rem);
+  font-size: clamp(1.45rem, min(6.2vw, 3.8dvh), 2.4rem);
   font-weight: 400;
   background: linear-gradient(135deg, #e7c67e 0%, #c89d4c 50%, #f3da9c 100%);
   -webkit-background-clip: text;
@@ -291,7 +293,8 @@ body {
   color: transparent;
   filter: drop-shadow(0 1px 1px rgba(120, 86, 32, 0.25));
   letter-spacing: 0.02em;
-  line-height: 1.05;
+  line-height: 1.15;
+  padding: 0 6px;
   transform: translateY(2px);
 }
 
@@ -366,8 +369,9 @@ body {
   position: absolute;
   left: 50%;
   top: 52%;
-  width: 68px;
-  height: 68px;
+  width: clamp(46px, 19%, 68px);
+  height: auto;
+  aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   z-index: 8;
   pointer-events: none;
@@ -439,10 +443,11 @@ body {
 .phone-frame.phase-letter .letter-card {
   opacity: 1;
   z-index: 15;
-  left: -3%;
-  right: -3%;
-  top: -68%;
-  height: 215%;
+  left: calc(50% - var(--frame-w, 400px) * 0.45);
+  right: auto;
+  width: calc(var(--frame-w, 400px) * 0.9);
+  top: calc(var(--frame-h, 800px) * -0.33);
+  height: calc(var(--frame-h, 800px) * 0.92);
   transform: translateY(0);
   pointer-events: auto;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
@@ -465,36 +470,45 @@ body {
   width: 100%;
   height: 100%;
   border: 1px solid rgba(186, 152, 92, 0.32);
-  padding: 20px 22px 18px;
+  padding: clamp(14px, 3dvh, 20px) clamp(14px, 4.5vw, 22px) clamp(14px, 2.5dvh, 18px);
   display: flex;
   flex-direction: column;
   color: var(--ink-navy);
   overflow-y: auto;
-  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(186, 152, 92, 0.45) transparent;
 }
 
 .letter-content::-webkit-scrollbar {
-  display: none;
+  width: 3px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+  background: rgba(186, 152, 92, 0.45);
+  border-radius: 3px;
 }
 
 .letter-greeting {
   font-family: "Great Vibes", cursive;
-  font-size: clamp(2rem, 6.8vw, 2.55rem);
+  font-size: clamp(1.7rem, min(6.2vw, 4dvh), 2.45rem);
   font-weight: 400;
   color: #1c2744;
-  margin-bottom: 12px;
-  line-height: 1.1;
-  min-height: 2.4rem;
+  margin-bottom: clamp(8px, 1.5dvh, 12px);
+  line-height: 1.18;
+  min-height: 2rem;
 }
 
 .letter-body {
   font-family: "Kalam", cursive;
-  font-size: clamp(0.95rem, 3.3vw, 1.08rem);
-  line-height: 1.56;
+  font-size: clamp(0.88rem, min(3.15vw, 2.1dvh), 1.05rem);
+  line-height: 1.48;
   color: #26324d;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: clamp(8px, 1.6dvh, 13px);
 }
 
 .letter-para {
@@ -503,16 +517,17 @@ body {
 
 .letter-signature {
   font-family: "Great Vibes", cursive;
-  font-size: clamp(1.55rem, 5.2vw, 1.9rem);
+  font-size: clamp(1.4rem, min(4.8vw, 3dvh), 1.85rem);
   color: #1c2744;
   text-align: right;
-  margin-top: 14px;
-  min-height: 1.8rem;
+  margin-top: clamp(8px, 1.6dvh, 14px);
+  min-height: 1.6rem;
 }
 
 .letter-action-wrap {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 12px;
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
   opacity: 0;
@@ -535,7 +550,9 @@ body {
   border: 1px solid rgba(110, 92, 68, 0.45);
   border-radius: 999px;
   padding: 7px 28px;
+  min-height: 40px;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     background 0.25s ease,
     transform 0.18s ease,
@@ -558,14 +575,14 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 3.5%;
-  top: 40%;
+  bottom: 2%;
+  top: 32.5%;
   z-index: 12;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  padding: 0 24px 8px;
+  padding: 0 20px 4px;
   transition:
     opacity 0.65s ease,
     transform 0.65s ease;
@@ -586,22 +603,23 @@ body {
 
 .lock-title {
   font-family: "Great Vibes", cursive;
-  font-size: clamp(2rem, 7.2vw, 2.55rem);
+  font-size: clamp(1.65rem, min(6.6vw, 4.4dvh), 2.5rem);
   font-weight: 400;
   background: linear-gradient(135deg, #f8e5ba 0%, #dfb86f 55%, #f5dc9f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 10px rgba(223, 183, 111, 0.22));
-  line-height: 1.15;
+  line-height: 1.25;
+  padding: 0 8px 2px;
 }
 
 .lock-subtitle {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: clamp(0.98rem, 3.4vw, 1.14rem);
+  font-size: clamp(0.88rem, min(3.2vw, 2.1dvh), 1.12rem);
   color: rgba(235, 240, 250, 0.88);
-  margin-top: 2px;
+  margin-top: 1px;
   letter-spacing: 0.02em;
 }
 
@@ -611,7 +629,7 @@ body {
   align-items: flex-start;
   justify-content: center;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .date-display.shake {
@@ -629,7 +647,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .digits-row {
@@ -638,13 +656,13 @@ body {
 }
 
 .digit-slot {
-  width: 24px;
-  height: 30px;
+  width: clamp(20px, 5.5vw, 24px);
+  height: clamp(24px, 3.8dvh, 30px);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.65rem;
+  font-size: clamp(1.35rem, min(4.8vw, 3.2dvh), 1.65rem);
   font-weight: 500;
   color: #f6f2ea;
   border-bottom: 1.5px solid rgba(255, 255, 255, 0.28);
@@ -665,22 +683,22 @@ body {
 }
 
 .date-dot {
-  font-size: 1.5rem;
-  line-height: 28px;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  line-height: clamp(22px, 3.5dvh, 28px);
   color: rgba(235, 240, 250, 0.72);
 }
 
 .date-label {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.16em;
   color: rgba(200, 210, 230, 0.55);
 }
 
 .error-hint {
-  min-height: 1.25rem;
+  min-height: 1.05rem;
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: clamp(0.84rem, 2.8vw, 0.96rem);
   color: rgba(242, 224, 182, 0.92);
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -693,15 +711,15 @@ body {
 /* Numeric Keypad */
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3, 56px);
-  gap: 11px 22px;
+  grid-template-columns: repeat(3, clamp(42px, min(14vw, 7.6dvh), 56px));
+  gap: clamp(7px, 1.3dvh, 11px) clamp(16px, 5vw, 22px);
   justify-content: center;
   align-items: center;
 }
 
 .key-btn {
-  width: 56px;
-  height: 56px;
+  width: clamp(42px, min(14vw, 7.6dvh), 56px);
+  height: clamp(42px, min(14vw, 7.6dvh), 56px);
   border-radius: 50%;
   border: 1px solid rgba(215, 225, 245, 0.24);
   background: radial-gradient(
@@ -711,12 +729,13 @@ body {
   );
   color: #f4f6fb;
   font-family: "Inter", sans-serif;
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 3.4vw, 1.25rem);
   font-weight: 300;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   backdrop-filter: blur(4px);
   transition:
     transform 0.12s ease,
@@ -766,17 +785,24 @@ body {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   transform: scale(0.94);
   perspective: 900px;
   transition:
     opacity 1.5s ease,
-    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 1.5s;
 }
 
 .portrait-stage.visible {
+  visibility: visible;
   opacity: 1;
   transform: scale(1);
+  transition:
+    opacity 1.5s ease,
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
 .portrait-photo-wrap {

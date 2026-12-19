@@ -5,13 +5,14 @@ const CONFIG = {
   passcode: "21122024", // 21.12.2024
   recipientEnvelope: "Ozodaga",
   sealMonogram: "O",
-  greeting: "Ozoda,",
+  greeting: "Azada, Janm",
   paragraphs: [
-    "Ba'zi kunlar oddiy boshlanadi-yu, sen tufayli eng chiroyli kunga aylanadi. Bugun ham shunday kun 🤍",
-    "Senga aytolmagan gaplarimni shu xatga yozdim. Sen mening eng go'zal tasodifimsan ✨",
-    "Bu xatdagi har bir so'z — senga atalgan bitta yulduz...",
+    "Gahar bilen aydan yaman geplerim blen sezi okeletdim. Bi mening xatayim, yuregingi agridish niyetim bolmadik, sanga azar berenim uchun chin yurekden gechr meni.",
+    "Men seni Allah uchun soyyen. Sening erkeliklering, yanimda yash chagayani bolip durishing, ayniksa nerving chiqanda okelap otirib alishing manga dm dm yakya men hayotimi sensiz tasavur edip bilmeyen. 🥹",
+    "Soz beryen: bindan biyanna seni hich achan okeletmeyen, sabrli sanga etibarli mehrli bolyan. Allah guvah bolsin sen mening yuregim deng yarmising, mening hayotimsing. 💫",
+    "Yene bir merte gechr, erkamm. Sen bilen oten bir minutimi hich zada almashmayan sen men uchun asmanlara sig'mas derejede gadirlising. Seni chin yurekden soyyen ❤️",
   ],
-  signature: "— Faqat seniki",
+  signature: "Sening soygiling Serdardan 😉",
   wrongHint: "Yo'q, yaxshilab o'yla 😉",
   portraitName: "Ozoda",
   photoPath: "assets/photo.jpg",
@@ -37,6 +38,7 @@ const waxMonogramL = document.getElementById("waxMonogramL");
 const waxMonogramR = document.getElementById("waxMonogramR");
 
 const letterCard = document.getElementById("letterCard");
+const letterContent = document.getElementById("letterContent");
 const letterGreeting = document.getElementById("letterGreeting");
 const letterBody = document.getElementById("letterBody");
 const letterSignature = document.getElementById("letterSignature");
@@ -157,6 +159,9 @@ function resizeCanvases() {
   cw = rect.width;
   ch = rect.height;
   dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  phoneFrame.style.setProperty("--frame-w", `${cw}px`);
+  phoneFrame.style.setProperty("--frame-h", `${ch}px`);
 
   [bgCanvas, particleCanvas].forEach((canvas) => {
     canvas.width = Math.round(cw * dpr);
@@ -356,6 +361,11 @@ function startEnvelopeSequence() {
   }, 3750);
 }
 
+function scrollLetterToBottom() {
+  if (!letterContent) return;
+  letterContent.scrollTop = letterContent.scrollHeight;
+}
+
 function typeText(element, text, speedMs) {
   return new Promise((resolve) => {
     const chars = Array.from(text);
@@ -364,6 +374,7 @@ function typeText(element, text, speedMs) {
       if (i < chars.length) {
         element.textContent += chars[i];
         i++;
+        scrollLetterToBottom();
         setTimeout(step, speedMs);
       } else {
         resolve();
@@ -377,6 +388,7 @@ async function typeLetterContent() {
   letterGreeting.textContent = "";
   letterBody.innerHTML = "";
   letterSignature.textContent = "";
+  if (letterContent) letterContent.scrollTop = 0;
 
   await typeText(letterGreeting, CONFIG.greeting, 52);
   await wait(240);
@@ -394,6 +406,7 @@ async function typeLetterContent() {
 
   currentStage = "LETTER_READY";
   letterActionWrap.classList.add("visible");
+  scrollLetterToBottom();
 }
 
 function wait(ms) {
