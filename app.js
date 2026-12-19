@@ -7,7 +7,7 @@ const CONFIG = {
   sealMonogram: "O",
   greeting: "Azada, Janm",
   paragraphs: [
-    "Gahar bilen aydan yaman geplerim blen sezi okeletdim. Bi mening xatayim, yuregingi agridish niyetim bolmadik, sanga azar berenim uchun chin yurekden gechr meni.",
+    "Gahar bilen aydan yaman geplerim blen seni okeletdim. Bi mening xatayim, yuregingi agridish niyetim bolmadik, sanga azar berenim uchun chin yurekden gechr meni.",
     "Men seni Allah uchun soyyen. Sening erkeliklering, yanimda yash chagayani bolip durishing, ayniksa nerving chiqanda okelap otirib alishing manga dm dm yakya men hayotimi sensiz tasavur edip bilmeyen. 🥹",
     "Soz beryen: bindan biyanna seni hich achan okeletmeyen, sabrli sanga etibarli mehrli bolyan. Allah guvah bolsin sen mening yuregim deng yarmising, mening hayotimsing. 💫",
     "Yene bir merte gechr, erkamm. Sen bilen oten bir minutimi hich zada almashmayan sen men uchun asmanlara sig'mas derejede gadirlising. Seni chin yurekden soyyen ❤️",
